@@ -6,6 +6,7 @@ namespace WinFormsApp1
         public Form1()
         {
             InitializeComponent();
+            Number.Text = Properties.Settings.Default.Number.ToString();
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -19,6 +20,9 @@ namespace WinFormsApp1
                 MessageBox.Show("Некорректный ввод", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
+            Properties.Settings.Default.Number = Num;
+            Properties.Settings.Default.Save();
+
 
             MessageBox.Show(Logic.FindMaxDigit(Num));
         }
